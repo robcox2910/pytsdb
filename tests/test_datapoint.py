@@ -110,7 +110,7 @@ class TestDataPointSerialization:
     """Test to_dict / from_dict round-trip."""
 
     def test_round_trip(self) -> None:
-        """Serializing and deserializing should produce an equal point."""
+        """Serialising and deserialising should produce an equal point."""
         dp = DataPoint(timestamp=_make_ts(), value=TEMP_KITCHEN, tags={"sensor": "kitchen"})
         restored = DataPoint.from_dict(dp.to_dict())
         assert restored.timestamp == dp.timestamp

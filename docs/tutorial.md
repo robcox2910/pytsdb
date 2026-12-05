@@ -26,7 +26,7 @@ to write.
 
 Make a new file called `tiny_tsdb.py` and build it up as you go.
 
-## Step 1: Keep the readings in order
+## Step 1: Keep the Readings in Order
 
 A reading is a pair: when you took it, and what the thermometer said. A
 series is one page of the logbook, all the readings of one thing, like the
@@ -110,7 +110,7 @@ print([clock(time) for time in temperature.times[4:8]])
 The late reading went straight into its proper place between 09:15 and
 09:45.
 
-## Step 2: Ask about a stretch of time
+## Step 2: Ask About a Stretch of Time
 
 Most questions you'll ask a time-series database come down to "what
 happened between this time and that time?" Because the times are sorted, you don't
@@ -151,7 +151,7 @@ With 16 readings that's no big deal. With a million, a binary search needs
 about 20 looks to find its place, where checking every reading would need a
 million.
 
-## Step 3: Squash each hour into a summary
+## Step 3: Squash Each Hour Into a Summary
 
 Nobody wants to look through a reading from every 15 minutes for a whole
 year. For
@@ -199,7 +199,7 @@ for start, average, low, high in temperature.downsample(60):
 Sixteen readings became four lines, and you can still see the morning
 get warmer hour by hour.
 
-## Step 4: Store the gaps between the times
+## Step 4: Store the Gaps Between the Times
 
 Real timestamps are big numbers. Many systems count seconds since the start
 of 1970, which today is a ten-digit number. But readings from a station
@@ -245,7 +245,7 @@ Gorilla database, described in a 2015 paper, stores the change in the gap
 and can be written in a single bit. Prometheus's storage engine borrowed
 the same idea.
 
-## Step 5: Throw away old readings
+## Step 5: Throw Away Old Readings
 
 A thermometer that reports every 15 minutes writes 96 readings a day, and
 a database that never forgets anything just keeps growing. A retention limit
@@ -282,7 +282,7 @@ print(dropped, "dropped, oldest left is", clock(temperature.times[0]))
 Two hours before 11:45 is 09:45, so that reading stays and the seven before
 it go.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom that also writes one
 humidity reading, to show the database keeping a separate series for each
@@ -418,7 +418,7 @@ five readings with two binary searches, four hourly lines summed up the
 whole morning, the times shrank to a list of 15s, and the retention limit
 cleared out everything from before 09:45.
 
-## Make it better
+## Make It Better
 
 Your database works, but real ones do a lot more. PyTSDB, the full project
 these docs describe, shows several of the next steps:

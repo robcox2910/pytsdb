@@ -102,7 +102,7 @@ class DataPoint:
         return all(self.tags.get(k) == v for k, v in filter_tags.items())
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize this data point to a plain dictionary.
+        """Serialise this data point to a plain dictionary.
 
         Returns:
             A dict with ``timestamp`` (ISO string), ``value``, and ``tags``.
@@ -116,7 +116,7 @@ class DataPoint:
 
     @classmethod
     def from_dict(cls, data: dict[str, object]) -> DataPoint:
-        """Deserialize a data point from a plain dictionary.
+        """Deserialise a data point from a plain dictionary.
 
         Args:
             data: A dict previously produced by :meth:`to_dict`.

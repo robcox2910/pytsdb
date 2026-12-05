@@ -70,7 +70,7 @@ class TestRetentionSerialization:
     """Test to_dict / from_dict round-trip."""
 
     def test_round_trip(self) -> None:
-        """Serializing and deserializing should preserve the max_age."""
+        """Serialising and deserialising should preserve the max_age."""
         policy = RetentionPolicy(max_age=SEVEN_DAYS)
         data = policy.to_dict()
         assert data["max_age_seconds"] == MAX_AGE_SECONDS
