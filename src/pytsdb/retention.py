@@ -1,9 +1,9 @@
-"""Automatic expiry of old data points.
+"""Expiry of old data points.
 
 Think about newspapers.  You might keep today's and last week's, but
 eventually you throw out the really old ones to save space.  A
-*retention policy* does the same thing for data points -- it removes
-anything older than a certain number of days.
+*retention policy* does the same thing for data points: when you apply
+it, it removes anything older than a certain age.
 """
 
 from datetime import UTC, datetime, timedelta
@@ -16,8 +16,8 @@ class RetentionPolicy:
     """A "spring cleaning" rule for old data.
 
     Just like throwing out newspapers once they're more than a week old,
-    this rule quietly removes any data point older than ``max_age`` so your
-    database doesn't fill up with ancient readings.
+    this rule removes any data point older than ``max_age`` each time you
+    apply it, so your database doesn't fill up with ancient readings.
 
     Attributes:
         max_age: How long to keep data (e.g. 30 days).
