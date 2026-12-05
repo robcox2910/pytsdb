@@ -35,7 +35,7 @@ daily_peaks = db.downsample("cpu", target_interval=timedelta(days=1), func=AggFu
 - **Last year**: Downsample to daily
 - **Older than a year**: Maybe just keep weekly summaries
 
-This is exactly how real monitoring systems like Prometheus and Grafana handle long-term storage!
+Real monitoring setups use the same idea. Prometheus doesn't downsample its own data, so add-ons like Thanos keep hourly and five-minute summaries for long-term storage. Grafana is the dashboard that draws the charts from that data.
 
 ## Downsampling vs Aggregation
 

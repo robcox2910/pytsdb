@@ -71,7 +71,8 @@ class TimeSeries:
         """Insert a copy of a data point, keeping chronological order.
 
         Uses binary search (like flipping to the right page in a sorted
-        notebook) so it stays fast even with millions of points. Points
+        notebook) to find the right spot in O(log n) steps. Making room
+        there still shifts every later point along, which is O(n). Points
         are ordered by timestamp only: readings taken at the same moment
         stay in the order they were added.
 

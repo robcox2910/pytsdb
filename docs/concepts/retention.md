@@ -4,7 +4,7 @@
 
 Every morning a newspaper lands on your doorstep. After a while, the pile gets huge! So you make a rule: **throw away any newspaper older than 7 days**.
 
-A **retention policy** is the same idea for data points. You tell the database "keep data for 30 days" and it automatically discards anything older. This keeps your database from growing forever.
+A **retention policy** is the same idea for data points. You tell the database "keep data for 30 days", and when you call `apply_retention()` it discards anything older. Nothing is removed until you call it, so call it regularly. This keeps your database from growing forever.
 
 ## In Code
 

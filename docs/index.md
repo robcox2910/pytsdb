@@ -22,7 +22,7 @@ That logbook **is** a time-series database! Each row has:
 A time-series database is just a really smart logbook that can:
 - Store millions of readings without getting slow
 - Answer questions like "What was the hottest day last week?"
-- Automatically throw away readings older than a year
+- Throw away readings older than an age you choose, whenever you ask it to
 
 ## Why Does This Matter?
 
@@ -45,7 +45,7 @@ By exploring pytsdb you'll understand:
 3. How aggregation turns thousands of readings into useful summaries
 4. How downsampling reduces data without losing the big picture
 5. How retention policies keep your database from growing forever
-6. How to save and load data with JSON serialization
+6. How to save and load data with JSON serialisation
 
 Want to build one yourself first? The
 [step-by-step tutorial](tutorial.md) has you write a tiny time-series
