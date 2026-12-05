@@ -359,7 +359,7 @@ to hunt for rarer bugs, in a few minutes:
 uv run pytest tests/test_properties.py tests/test_model.py --no-cov --hypothesis-profile=thorough
 ```
 
-The normal run uses a fixed seed, so a passing build means the same
+The normal run uses a fixed seed (the same starting point for its random choices), so a passing build means the same
 thing on every computer. The thorough run is random: each time, the
 auditor brings a brand-new pile of logbooks. Both settings live in
 `conftest.py` at the top of the project.

@@ -27,4 +27,6 @@ print(series.last.value)   # 75.0 (latest reading)
 
 When points are sorted, finding "all readings between 9 AM and 11 AM" is super fast. Instead of checking every single point, we can use **binary search** -- the same trick you use when looking up a word in a dictionary. You open to the middle, see if your word comes before or after, and keep halving until you find it.
 
-This makes finding where the range starts take O(log n) time instead of O(n). For a million points, that's roughly 20 steps instead of 1,000,000! Handing back the k matching points then takes O(k) time, one step per point.
+Programmers write this as O(log n) time instead of O(n), where n is the number of points. O(n) means "the work grows in step with the number of points"; O(log n) means "the work grows only a little each time the number of points doubles". For a million points, finding where the range starts takes roughly 20 steps instead of 1,000,000! Handing back the k matching points then takes one step per point, which is O(k).
+
+(In pytsdb, `TimeSeriesDB.query` also copies the whole series before it searches, so you can't change the stored points by accident. That copy takes one step per point in the series, so the full query is O(n). The binary search is the part real time-series databases rely on.)

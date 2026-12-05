@@ -26,6 +26,8 @@ print(reading.value)       # 72.5
 print(reading.tags)        # {'sensor': 'kitchen', 'floor': '1'}
 ```
 
+`tzinfo=timezone.utc` says which clock the time is on: UTC (Coordinated Universal Time), the world's reference clock. There's more on this below.
+
 ## Why Are Tags Useful?
 
 Imagine you have 10 temperature sensors around your house. Without tags, you'd need 10 separate series. With tags, you can store everything in one series and filter:
@@ -43,6 +45,8 @@ Data points in pytsdb are **frozen** (immutable) -- once created, you can't chan
 This even applies to the tags. When you create a data point, it takes its own private copy of the tags dictionary, so editing the dict you passed in later can't sneak in and change the point:
 
 ```python
+from pytsdb import DataPoint
+
 labels = {"sensor": "kitchen"}
 reading = DataPoint(value=72.5, tags=labels)
 
@@ -58,6 +62,7 @@ A data point's timestamp must be **timezone-aware** so pytsdb always knows *whic
 
 ```python
 from datetime import datetime, timezone
+from pytsdb import DataPoint
 
 DataPoint(timestamp=datetime(2024, 1, 1))                       # ValueError!
 DataPoint(timestamp=datetime(2024, 1, 1, tzinfo=timezone.utc))  # works
@@ -65,9 +70,11 @@ DataPoint(timestamp=datetime(2024, 1, 1, tzinfo=timezone.utc))  # works
 
 ## Watch Out: NaN Isn't a Reading
 
-`float("nan")` means "not a number". It isn't bigger, smaller or equal to anything -- not even itself -- so a NaN reading would make "the highest reading" and "in time order" meaningless. pytsdb refuses it with a `ValueError`. So is anything that isn't a real number (a string, `None`, `True`). Infinity is fine.
+`float("nan")` means "not a number". It isn't bigger, smaller or equal to anything -- not even itself -- so a NaN reading would make "the highest reading" and "in time order" meaningless. pytsdb refuses it with a `ValueError`. It also refuses anything else that isn't a real number, such as a string, `None` or `True`. Infinity is fine.
 
 ```python
+from pytsdb import DataPoint
+
 DataPoint(value=float("nan"))  # ValueError!
 DataPoint(value=float("inf"))  # works
 ```
