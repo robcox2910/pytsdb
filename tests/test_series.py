@@ -155,3 +155,32 @@ def test_readings_at_the_same_moment_stay_in_arrival_order() -> None:
     series.add_value(TEMP_LOW, timestamp=_ts(HOUR_10))
     series.add_value(TEMP_MID, timestamp=_ts(HOUR_10))
     assert [point.value for point in series] == [TEMP_HIGH, TEMP_LOW, TEMP_MID]
+
+
+class TestTimeSeriesBetween:
+    """Test range look-ups straight on a series."""
+
+    def test_between_returns_inclusive_window(self) -> None:
+        """Points on the start and end times are included."""
+        series = TimeSeries("temp")
+        for hour, value in ((HOUR_10, TEMP_LOW), (HOUR_12, TEMP_MID), (HOUR_14, TEMP_HIGH)):
+            series.add(DataPoint(timestamp=_ts(hour), value=value))
+        assert [p.value for p in series.between(_ts(HOUR_10), _ts(HOUR_12))] == [TEMP_LOW, TEMP_MID]
+
+    def test_between_with_no_bounds_returns_everything(self) -> None:
+        """No start and no end means the whole series."""
+        series = TimeSeries("temp")
+        series.add(DataPoint(timestamp=_ts(HOUR_10), value=TEMP_LOW))
+        series.add(DataPoint(timestamp=_ts(HOUR_12), value=TEMP_MID))
+        assert len(series.between()) == EXPECTED_COUNT_TWO
+
+    def test_between_on_empty_series(self) -> None:
+        """An empty series has nothing in any window."""
+        assert TimeSeries("temp").between(_ts(HOUR_10), _ts(HOUR_12)) == []
+
+    def test_between_hands_out_copies(self) -> None:
+        """Editing a returned point's tags leaves the series alone."""
+        series = TimeSeries("temp")
+        series.add(DataPoint(timestamp=_ts(HOUR_10), value=TEMP_LOW, tags={"room": "kitchen"}))
+        series.between()[0].tags["room"] = "garage"
+        assert series.first.tags == {"room": "kitchen"}

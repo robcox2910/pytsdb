@@ -11,7 +11,7 @@ from pytsdb.aggregation import AggFunc, aggregate
 from pytsdb.datapoint import DataPoint
 from pytsdb.downsampling import downsample
 from pytsdb.errors import DuplicateSeriesError, SeriesNotFoundError
-from pytsdb.query import query
+from pytsdb.query import filter_by_tags
 from pytsdb.retention import RetentionPolicy
 from pytsdb.series import TimeSeries
 
@@ -142,6 +142,10 @@ class TimeSeriesDB:
     ) -> list[DataPoint]:
         """Query a series by time range and/or tags.
 
+        Binary search finds the time window, then only the points inside
+        it are copied and checked against the tags, so a query costs
+        O(log n + k) for n points in the series and k in the window.
+
         Args:
             series_name: Which series to query.
             start: Lower time bound (inclusive).
@@ -156,7 +160,8 @@ class TimeSeriesDB:
 
         """
         series = self.get_series(series_name)
-        return query(series.points, start=start, end=end, tags=tags)
+        points = series.between(start, end)
+        return filter_by_tags(points, tags) if tags else points
 
     def aggregate(
         self,

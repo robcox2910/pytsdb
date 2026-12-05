@@ -29,4 +29,4 @@ When points are sorted, finding "all readings between 9 AM and 11 AM" is super f
 
 Programmers write this as O(log n) time instead of O(n), where n is the number of points. O(n) means "the work grows in step with the number of points"; O(log n) means "the work grows only a little each time the number of points doubles". For a million points, finding where the range starts takes roughly 20 steps instead of 1,000,000! Handing back the k matching points then takes one step per point, which is O(k).
 
-(In pytsdb, `TimeSeriesDB.query` also copies the whole series before it searches, so you can't change the stored points by accident. That copy takes one step per point in the series, so the full query is O(n). The binary search is the part real time-series databases rely on.)
+So a whole range query is O(log n + k): a few steps to find the window, then one step for each point you get back. In pytsdb, `TimeSeries.between(start, end)` does exactly this. It searches the series' own sorted list and copies only the points inside the window, so you can't change the stored points by accident and a small query stays quick even in a huge series.
