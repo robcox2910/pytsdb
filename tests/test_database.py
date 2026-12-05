@@ -4,8 +4,10 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+from pytsdb import series as series_module
 from pytsdb.aggregation import AggFunc
 from pytsdb.database import TimeSeriesDB
+from pytsdb.datapoint import DataPoint
 from pytsdb.errors import DuplicateSeriesError, SeriesNotFoundError
 
 YEAR_2024 = 2024
@@ -275,3 +277,82 @@ class TestNoSharedTags:
         next(iter(series)).tags["c"] = "3"
         series.points[0].tags["d"] = "4"
         assert db.query("t")[0].tags == {"room": "kitchen"}
+
+
+BIG_SERIES_SIZE = 1000
+WINDOW_FIRST = 500
+WINDOW_LAST = 502
+WINDOW_SIZE = WINDOW_LAST - WINDOW_FIRST + 1
+
+
+def _minute(n: int) -> datetime:
+    """Return a timestamp *n* minutes after midnight on 4 July 2024."""
+    return _ts(0) + timedelta(minutes=n)
+
+
+def _big_db() -> TimeSeriesDB:
+    """Return a database whose ``temp`` series has one reading a minute."""
+    db = TimeSeriesDB()
+    db.create_series("temp")
+    for n in range(BIG_SERIES_SIZE):
+        db.add_point("temp", value=float(n), timestamp=_minute(n))
+    return db
+
+
+class TestQueryCopiesOnlyMatches:
+    """A range query copies only the points it returns, so it stays O(log n + k)."""
+
+    def test_query_copies_only_the_matching_points(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Querying three points out of a thousand makes three copies, not a thousand."""
+        db = _big_db()
+        copies: list[DataPoint] = []
+        real_copy = series_module._copy  # pyright: ignore[reportPrivateUsage]
+
+        def counting_copy(point: DataPoint) -> DataPoint:
+            """Count the copy, then make it."""
+            copies.append(point)
+            return real_copy(point)
+
+        monkeypatch.setattr(series_module, "_copy", counting_copy)
+        result = db.query("temp", start=_minute(WINDOW_FIRST), end=_minute(WINDOW_LAST))
+        assert [p.value for p in result] == [float(n) for n in range(WINDOW_FIRST, WINDOW_LAST + 1)]
+        assert len(copies) == WINDOW_SIZE
+
+    def test_bounds_are_inclusive(self) -> None:
+        """Points exactly on start and end are included."""
+        db = _big_db()
+        result = db.query("temp", start=_minute(0), end=_minute(BIG_SERIES_SIZE - 1))
+        assert len(result) == BIG_SERIES_SIZE
+
+    def test_window_between_points_is_empty(self) -> None:
+        """A window that falls between two readings matches nothing."""
+        db = _big_db()
+        start = _minute(WINDOW_FIRST) + timedelta(seconds=1)
+        end = _minute(WINDOW_FIRST) + timedelta(seconds=59)
+        assert db.query("temp", start=start, end=end) == []
+
+    def test_window_outside_the_series_is_empty(self) -> None:
+        """Windows entirely before or after the series match nothing."""
+        db = _big_db()
+        assert db.query("temp", end=_minute(-1)) == []
+        assert db.query("temp", start=_minute(BIG_SERIES_SIZE)) == []
+
+    def test_start_after_end_is_empty(self) -> None:
+        """A backwards window matches nothing."""
+        db = _big_db()
+        assert db.query("temp", start=_minute(WINDOW_LAST), end=_minute(WINDOW_FIRST)) == []
+
+    def test_open_ended_queries(self) -> None:
+        """Leaving out start or end means no bound on that side."""
+        db = _big_db()
+        assert len(db.query("temp", start=_minute(WINDOW_FIRST))) == BIG_SERIES_SIZE - WINDOW_FIRST
+        assert len(db.query("temp", end=_minute(WINDOW_FIRST))) == WINDOW_FIRST + 1
+
+    def test_queried_points_are_copies(self) -> None:
+        """Changing a returned point's tags leaves the stored point alone."""
+        db = TimeSeriesDB()
+        db.create_series("temp")
+        db.add_point("temp", value=TEMP_LOW, timestamp=_ts(HOUR_10), tags={"room": "kitchen"})
+        first = db.query("temp", start=_ts(HOUR_10), end=_ts(HOUR_10))[0]
+        first.tags["room"] = "garage"
+        assert db.query("temp")[0].tags == {"room": "kitchen"}

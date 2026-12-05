@@ -13,6 +13,7 @@ from datetime import datetime
 
 from pytsdb.datapoint import DataPoint
 from pytsdb.errors import EmptySeriesError
+from pytsdb.query import query_range
 
 
 def _copy(point: DataPoint) -> DataPoint:
@@ -143,6 +144,26 @@ class TimeSeries:
     def points(self) -> list[DataPoint]:
         """Return copies of all points (chronological order)."""
         return [_copy(point) for point in self._points]
+
+    def between(
+        self, start: datetime | None = None, end: datetime | None = None
+    ) -> list[DataPoint]:
+        """Return copies of the points whose timestamps fall within [start, end].
+
+        Binary search finds both ends of the window in the series' own
+        sorted list, and only the points inside it are copied. Finding the
+        window takes O(log n) steps and copying the k matches takes O(k),
+        so the whole look-up is O(log n + k).
+
+        Args:
+            start: Include points at or after this time (``None`` = no lower bound).
+            end: Include points at or before this time (``None`` = no upper bound).
+
+        Returns:
+            Copies of the matching points in chronological order.
+
+        """
+        return [_copy(point) for point in query_range(self._points, start, end)]
 
     def clear(self) -> None:
         """Remove all data points from this series."""

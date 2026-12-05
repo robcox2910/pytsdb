@@ -47,4 +47,4 @@ print(len(kitchen_morning))  # 1
 1. **Binary search** finds the first and last points in the time range (fast!). The [Time Series](series.md) page explains how binary search works.
 2. **Tag filtering** checks only those points and keeps the ones whose tags match
 
-So the tag check never looks at points outside your time window. One honest note: before it searches, `TimeSeriesDB.query` makes a copy of every point in the series (so you can't change the stored readings by accident). That copy means a query still takes longer as the series grows, even when only a few points match. A real time-series database would skip that copy.
+So the tag check never looks at points outside your time window. The database hands you copies of the matching points (so you can't change the stored readings by accident), and it copies only the points inside the window. That makes a query O(log n + k): n is the number of points in the series and k is the number inside your window. Asking for three readings out of a million costs about 40 search steps (roughly 20 to find each end of the window) plus three copies.
