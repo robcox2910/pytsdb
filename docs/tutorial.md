@@ -439,3 +439,13 @@ these docs describe, shows several of the next steps:
   crashes. See [saving safely](concepts/saving-safely.md).
 
 Or install PyTSDB and compare it with yours: `pip install fromscratch-pytsdb`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyTSDB docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyVecDB](https://robcox2910.github.io/pyvecdb/tutorial/): you'll build a song database that describes each song with numbers, then finds the songs most like the one you pick.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
