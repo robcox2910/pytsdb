@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Aggregation -- Weekly Average Temperature: concepts/aggregation.md
   - Data Points -- Thermometer Readings: concepts/datapoints.md
   - Downsampling -- Monthly Summaries: concepts/downsampling.md

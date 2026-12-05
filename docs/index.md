@@ -47,6 +47,11 @@ By exploring pytsdb you'll understand:
 5. How retention policies keep your database from growing forever
 6. How to save and load data with JSON serialization
 
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny time-series
+database, with range queries, hourly summaries and a retention limit, in
+about 70 lines of plain Python.
+
 Ready? Head over to the [concepts](concepts/series.md) folder to dive deeper!
 
 ## Install
