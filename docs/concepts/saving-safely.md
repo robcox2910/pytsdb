@@ -1,3 +1,8 @@
+---
+title: "Saving Safely -- Never Half a File"
+description: "Save the database to a JSON file in a way that never leaves half a file behind, and refuse damaged files when loading."
+---
+
 # Saving Safely -- Never Half a File
 
 pytsdb keeps everything in memory, so it's gone when your program ends.
@@ -43,3 +48,7 @@ one of our save files at all, `load` raises a `PersistenceError`
 that names the file. It never quietly hands back an empty database -- that
 would be like a game starting a brand-new save and then overwriting your
 old one the next time you pressed "save".
+
+## What's Next
+
+Next, see how PyTSDB is tested with thousands of made-up logbooks: [Property Testing -- No Reading Left Behind](../property-testing.md).

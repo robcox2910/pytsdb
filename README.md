@@ -1,6 +1,8 @@
-# pytsdb
+# PyTSDB
 
-An educational time-series database built from scratch in Python. Part of the **PyLearn** platform for kids aged 12+.
+Build your own time-series database in Python: timestamped readings, fast time-range queries, summaries and retention policies.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 A time-series database stores data points that each have a **timestamp**, a **value**, and optional **tags** -- like a weather station logbook that records temperature readings throughout the day.
 

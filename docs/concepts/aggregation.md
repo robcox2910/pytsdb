@@ -1,3 +1,8 @@
+---
+title: "Aggregation -- Weekly Average Temperature"
+description: "Group readings into time buckets and summarise each one with an average, minimum, maximum, sum or count."
+---
+
 # Aggregation -- Weekly Average Temperature
 
 ## The Analogy
@@ -52,3 +57,7 @@ Each answer is itself a data point: its timestamp is the start of the bucket and
 Every data point's timestamp is mapped to a **bucket**. For a 1-hour window, all points from 10:00 up to (but not including) 11:00 go into the "10:00" bucket. The function is then applied to each bucket independently.
 
 Buckets are counted in whole windows from midnight on 1 January 1970, in UTC (Coordinated Universal Time: the world's reference clock, the same as London time in winter). So a 1-day bucket always runs from midnight to midnight UTC.
+
+## What's Next
+
+Next, use the same idea to shrink old data: [Downsampling -- Monthly Summaries](downsampling.md).
