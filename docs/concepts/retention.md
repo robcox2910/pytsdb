@@ -9,20 +9,25 @@ A **retention policy** is the same idea for data points. You tell the database "
 ## In Code
 
 ```python
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pytsdb import TimeSeriesDB
 
 db = TimeSeriesDB()
 db.create_series("temperature")
-# ... add lots of data over many days ...
+# One reading at noon on each of 1 to 10 July
+for day in range(1, 11):
+    db.add_point("temperature", value=20.0,
+                 timestamp=datetime(2024, 7, day, 12, 0, tzinfo=timezone.utc))
 
 # Keep only the last 7 days of data
 db.set_retention("temperature", max_age=timedelta(days=7))
 
-# Actually remove the old points
-removed = db.apply_retention()
-print(f"Removed {removed} expired points")
+# Actually remove the old points, pretending it is noon on 10 July
+removed = db.apply_retention(now=datetime(2024, 7, 10, 12, 0, tzinfo=timezone.utc))
+print(f"Removed {removed} expired points")  # Removed 2 expired points
 ```
+
+The readings from 1 and 2 July are more than 7 days old, so they go. Normally you leave out `now=` and pytsdb uses the current time.
 
 ## Why Not Just Keep Everything?
 

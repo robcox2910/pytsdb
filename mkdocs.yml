@@ -51,13 +51,13 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - Aggregation -- Weekly Average Temperature: concepts/aggregation.md
   - Data Points -- Thermometer Readings: concepts/datapoints.md
-  - Downsampling -- Monthly Summaries: concepts/downsampling.md
+  - Time Series -- A Week of Readings: concepts/series.md
   - "Queries -- Checking Yesterday's Weather": concepts/queries.md
+  - Aggregation -- Weekly Average Temperature: concepts/aggregation.md
+  - Downsampling -- Monthly Summaries: concepts/downsampling.md
   - "Retention -- Throwing Away Last Year's Newspapers": concepts/retention.md
   - Saving Safely -- Never Half a File: concepts/saving-safely.md
-  - Time Series -- A Week of Readings: concepts/series.md
   - Property Testing -- No Reading Left Behind: property-testing.md
   # series-nav:start
   - The series:

@@ -13,20 +13,28 @@ You lose the tiny details but keep the big picture -- and save a ton of space!
 
 ## In Code
 
+Here the series holds a computer's CPU usage (how busy its processor, the Central Processing Unit, is) once a minute for two hours:
+
 ```python
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pytsdb import TimeSeriesDB, AggFunc
 
 db = TimeSeriesDB()
 db.create_series("cpu")
-# ... add per-minute CPU readings ...
+start = datetime(2024, 7, 4, 9, 0, tzinfo=timezone.utc)
+for minute in range(120):
+    db.add_point("cpu", value=float(minute % 60), timestamp=start + timedelta(minutes=minute))
 
-# Convert minute readings to hourly averages
+# Convert 120 minute readings to hourly averages
 hourly = db.downsample("cpu", target_interval=timedelta(hours=1))
+print(len(hourly), [point.value for point in hourly])  # 2 [29.5, 29.5]
 
 # Convert to daily maximums
 daily_peaks = db.downsample("cpu", target_interval=timedelta(days=1), func=AggFunc.MAX)
+print(len(daily_peaks), daily_peaks[0].value)  # 1 59.0
 ```
+
+`downsample` hands back a new list and leaves the series as it was. If you want to keep only the summaries, store them in another series.
 
 ## When to Downsample
 

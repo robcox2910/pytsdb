@@ -8,13 +8,13 @@ A time-series database stores data points that each have a **timestamp**, a **va
 
 - **DataPoint** -- timestamped values with optional tags (e.g. sensor="kitchen")
 - **TimeSeries** -- ordered collection of data points for one metric
-- **TimeSeriesDB** -- container managing multiple named series with full CRUD
+- **TimeSeriesDB** -- container managing multiple named series: create, read, add to and delete them
 - **Time Range Queries** -- efficient binary-search lookups between two timestamps
 - **Tag Filtering** -- filter data points by tag key-value pairs
 - **Aggregation** -- compute avg, min, max, sum, count over configurable time windows
 - **Downsampling** -- reduce resolution (e.g. minute data to hourly averages)
-- **Retention Policies** -- auto-delete data older than N days
-- **Persistence** -- save/load the entire database to JSON files
+- **Retention Policies** -- delete data older than an age you choose, each time you call `apply_retention()`
+- **Persistence** -- save/load the entire database to JSON files, without ever leaving a half-written file
 - **Rate of Change** -- compute how fast a value is changing over time
 
 ## Quick Start
@@ -48,7 +48,7 @@ hourly = db.aggregate("temperature", window=timedelta(hours=1), func=AggFunc.AVG
 # Downsample to 2-hour buckets
 coarse = db.downsample("temperature", target_interval=timedelta(hours=2))
 
-# Auto-expire old data
+# Remove readings older than 30 days (only when you call apply_retention)
 db.set_retention("temperature", max_age=timedelta(days=30))
 db.apply_retention()
 
@@ -63,12 +63,15 @@ db2 = load("my_data.json")
 See the [docs/](docs/) folder for kid-friendly explanations with real-world analogies:
 
 - [What is a Time-Series DB?](docs/index.md) -- weather station logbook analogy
+- [Tutorial](docs/tutorial.md) -- build a tiny one yourself in plain Python
 - [Data Points](docs/concepts/datapoints.md) -- thermometer readings
 - [Time Series](docs/concepts/series.md) -- a week of readings
 - [Queries](docs/concepts/queries.md) -- checking yesterday's weather
 - [Aggregation](docs/concepts/aggregation.md) -- weekly average temperature
 - [Downsampling](docs/concepts/downsampling.md) -- monthly summaries
 - [Retention](docs/concepts/retention.md) -- throwing away old newspapers
+- [Saving Safely](docs/concepts/saving-safely.md) -- never half a file
+- [Property Testing](docs/property-testing.md) -- how the tests check rules on thousands of made-up logbooks
 
 <!-- docs:start -->
 ## Documentation
