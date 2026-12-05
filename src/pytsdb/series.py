@@ -170,11 +170,11 @@ class TimeSeries:
         self._points.clear()
 
     # ------------------------------------------------------------------
-    # Serialization
+    # Serialisation
     # ------------------------------------------------------------------
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize this series to a plain dictionary.
+        """Serialise this series to a plain dictionary.
 
         Returns:
             A dict with ``name`` and ``points`` (list of point dicts).
@@ -187,7 +187,7 @@ class TimeSeries:
 
     @classmethod
     def from_dict(cls, data: dict[str, object]) -> TimeSeries:
-        """Deserialize a series from a plain dictionary.
+        """Deserialise a series from a plain dictionary.
 
         Args:
             data: A dict previously produced by :meth:`to_dict`.

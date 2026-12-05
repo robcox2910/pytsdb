@@ -288,11 +288,11 @@ class TimeSeriesDB:
         return removed
 
     # ------------------------------------------------------------------
-    # Serialization
+    # Serialisation
     # ------------------------------------------------------------------
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize the entire database to a plain dictionary.
+        """Serialise the entire database to a plain dictionary.
 
         Returns:
             A dict with ``series`` and ``retention`` keys.
@@ -308,7 +308,7 @@ class TimeSeriesDB:
 
     @classmethod
     def from_dict(cls, data: dict[str, object]) -> TimeSeriesDB:
-        """Deserialize a database from a plain dictionary.
+        """Deserialise a database from a plain dictionary.
 
         Args:
             data: A dict previously produced by :meth:`to_dict`.

@@ -122,7 +122,7 @@ class TestTimeSeriesSerialization:
     """Test to_dict / from_dict round-trip."""
 
     def test_round_trip(self) -> None:
-        """Serializing and deserializing should preserve data."""
+        """Serialising and deserialising should preserve data."""
         series = TimeSeries("temp")
         series.add_value(TEMP_MID, timestamp=_ts(HOUR_10), tags={"room": "kitchen"})
         series.add_value(TEMP_HIGH, timestamp=_ts(HOUR_14))

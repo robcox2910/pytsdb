@@ -225,7 +225,7 @@ class TestDatabaseSerialization:
     """Test to_dict / from_dict round-trip."""
 
     def test_round_trip(self) -> None:
-        """Serialize and deserialize the full database."""
+        """Serialise and deserialise the full database."""
         db = TimeSeriesDB()
         db.create_series("temp")
         db.add_point("temp", value=TEMP_LOW, timestamp=_ts(HOUR_10))

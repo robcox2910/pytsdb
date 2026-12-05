@@ -68,7 +68,7 @@ class RetentionPolicy:
         return [p for p in points if p.timestamp >= cutoff]
 
     def to_dict(self) -> dict[str, object]:
-        """Serialize this policy to a plain dictionary.
+        """Serialise this policy to a plain dictionary.
 
         The age is written as seconds in a float, which holds every
         microsecond exactly only up to 2**33 seconds (about 272 years).
@@ -83,7 +83,7 @@ class RetentionPolicy:
 
     @classmethod
     def from_dict(cls, data: dict[str, object]) -> RetentionPolicy:
-        """Deserialize a retention policy from a plain dictionary.
+        """Deserialise a retention policy from a plain dictionary.
 
         Args:
             data: A dict previously produced by :meth:`to_dict`.
