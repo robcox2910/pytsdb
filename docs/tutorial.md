@@ -122,6 +122,7 @@ answer.
 `bisect_right` finds the spot just after the last reading at or before
 `end`, so both ends are included. Add this to `Series`:
 
+<!-- fmt:off -->
 ```python
     def query(self, start, end):
         """Return the (time, value) readings from start to end, both included."""
@@ -129,6 +130,7 @@ answer.
         last = bisect.bisect_right(self.times, end)
         return list(zip(self.times[first:last], self.values[first:last]))
 ```
+<!-- fmt:on -->
 
 Try it:
 
@@ -162,6 +164,7 @@ the remainder after dividing by the bucket width (`time % width`) gives the
 start of the bucket. Then each bucket is boiled down to three numbers: the
 average, the lowest and the highest. Add this to `Series`:
 
+<!-- fmt:off -->
 ```python
     def downsample(self, width):
         """Squash the readings into buckets `width` minutes wide: (start, average, min, max)."""
@@ -174,6 +177,7 @@ average, the lowest and the highest. Add this to `Series`:
             for start, values in buckets.items()
         ]
 ```
+<!-- fmt:on -->
 
 The readings are already in time order, so the buckets get made in time
 order too, and a Python dictionary remembers the order its keys were added.
@@ -253,6 +257,7 @@ more binary search finds the first reading young enough to keep, and
 everything before it goes. Because the old readings are all together at the
 front of the lists, that's a single slice to delete. Add this to `Series`:
 
+<!-- fmt:off -->
 ```python
     def drop_older_than(self, now, max_age):
         """Forget every reading taken more than max_age before now, and say how many went."""
@@ -261,6 +266,7 @@ front of the lists, that's a single slice to delete. Add this to `Series`:
         del self.values[:cutoff]
         return cutoff
 ```
+<!-- fmt:on -->
 
 Say it's 11:45 now and you only keep the last two hours:
 

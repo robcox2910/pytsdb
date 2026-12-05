@@ -1,3 +1,8 @@
+---
+title: "Queries -- Checking Yesterday's Weather"
+description: "Ask for the readings between two times, and only the ones with the tags you want, without reading the whole logbook."
+---
+
 # Queries -- Checking Yesterday's Weather
 
 ## The Analogy
@@ -48,3 +53,7 @@ print(len(kitchen_morning))  # 1
 2. **Tag filtering** checks only those points and keeps the ones whose tags match
 
 So the tag check never looks at points outside your time window. The database hands you copies of the matching points (so you can't change the stored readings by accident), and it copies only the points inside the window. That makes a query O(log n + k): n is the number of points in the series and k is the number inside your window. Asking for three readings out of a million costs about 40 search steps (roughly 20 to find each end of the window) plus three copies.
+
+## What's Next
+
+Next, turn the readings you found into summaries: [Aggregation -- Weekly Average Temperature](aggregation.md).

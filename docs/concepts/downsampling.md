@@ -1,3 +1,8 @@
+---
+title: "Downsampling -- Monthly Summaries"
+description: "Swap lots of detailed readings for fewer summary ones, keeping the big picture in much less space."
+---
+
 # Downsampling -- Monthly Summaries
 
 ## The Analogy
@@ -48,3 +53,7 @@ Real monitoring setups use the same idea. Prometheus doesn't downsample its own 
 ## Downsampling vs Aggregation
 
 They're closely related! Downsampling *is* aggregation -- it just emphasises the idea of **reducing resolution** rather than answering a one-off question. Under the hood, pytsdb uses the same aggregation engine for both.
+
+## What's Next
+
+Next, decide how long to keep readings at all: [Retention -- Throwing Away Last Year's Newspapers](retention.md).

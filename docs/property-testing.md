@@ -1,3 +1,8 @@
+---
+title: "Property Testing -- No Reading Left Behind"
+description: "Property-based testing with Hypothesis: state a rule, let the computer invent thousands of logbooks, and check the rule holds for every one."
+---
+
 # Property Testing (No Reading Left Behind)
 
 ## The Logbook Auditor
@@ -372,3 +377,7 @@ biggest bucket compare with the biggest reading? What's the strategy
 (`whole_number_logbooks()` is a good start) and the `assert`? Run it and
 watch it pass. Then break `max` in `_compute` on purpose and watch the
 auditor find it.
+
+## What's Next
+
+You've reached the end of PyTSDB. Go back to the [home page](index.md), or build your own in the [tutorial](tutorial.md) if you haven't yet.

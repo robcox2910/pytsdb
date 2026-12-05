@@ -1,3 +1,8 @@
+---
+title: "Data Points -- Thermometer Readings"
+description: "A data point is one timestamped reading with optional tags, like one line in a weather logbook. Learn how pytsdb stores readings safely."
+---
+
 # Data Points -- Thermometer Readings
 
 ## The Analogy
@@ -34,8 +39,8 @@ Imagine you have 10 temperature sensors around your house. Without tags, you'd n
 
 ```python
 # "Show me only the kitchen readings"
-reading.matches_tags({"sensor": "kitchen"})  # True
-reading.matches_tags({"sensor": "garage"})   # False
+print(reading.matches_tags({"sensor": "kitchen"}))  # True
+print(reading.matches_tags({"sensor": "garage"}))   # False
 ```
 
 ## Fun Fact
@@ -64,7 +69,11 @@ A data point's timestamp must be **timezone-aware** so pytsdb always knows *whic
 from datetime import datetime, timezone
 from pytsdb import DataPoint
 
-DataPoint(timestamp=datetime(2024, 1, 1))                       # ValueError!
+try:
+    DataPoint(timestamp=datetime(2024, 1, 1))  # no timezone
+except ValueError:
+    print("refused: no timezone")  # refused: no timezone
+
 DataPoint(timestamp=datetime(2024, 1, 1, tzinfo=timezone.utc))  # works
 ```
 
@@ -75,6 +84,14 @@ DataPoint(timestamp=datetime(2024, 1, 1, tzinfo=timezone.utc))  # works
 ```python
 from pytsdb import DataPoint
 
-DataPoint(value=float("nan"))  # ValueError!
+try:
+    DataPoint(value=float("nan"))
+except ValueError:
+    print("refused: NaN")  # refused: NaN
+
 DataPoint(value=float("inf"))  # works
 ```
+
+## What's Next
+
+Next, put lots of readings together in order: [Time Series -- A Week of Readings](series.md).

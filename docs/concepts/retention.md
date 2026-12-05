@@ -1,3 +1,8 @@
+---
+title: "Retention -- Throwing Away Last Year's Newspapers"
+description: "A retention policy throws away readings older than an age you choose, so the database doesn't grow forever."
+---
+
 # Retention -- Throwing Away Last Year's Newspapers
 
 ## The Analogy
@@ -44,3 +49,7 @@ Combine retention with downsampling:
 4. Delete anything older
 
 This gives you the best of both worlds -- detailed recent data and long-term trends.
+
+## What's Next
+
+Next, keep your database when the program ends: [Saving Safely -- Never Half a File](saving-safely.md).
